@@ -40,7 +40,7 @@ data class BrowserTab(
 @Composable
 fun BrowserScreen(
     initialUrl: String?,
-    settings: AppSettings,
+    appSettings: AppSettings,
     onBack: () -> Unit,
     onPlayMedia: (MediaItem) -> Unit
 ) {
@@ -51,7 +51,7 @@ fun BrowserScreen(
     val bookmarks by app.database.browserDao().observeBookmarks().collectAsState(initial = emptyList())
     val history by app.database.browserDao().observeHistory().collectAsState(initial = emptyList())
 
-    val startUrl = initialUrl?.takeIf { it.isNotBlank() } ?: settings.homepageUrl
+    val startUrl = initialUrl?.takeIf { it.isNotBlank() } ?: appSettings.homepageUrl
     var tabs by remember { mutableStateOf(listOf(BrowserTab(1L, "RJFlix Browser", startUrl))) }
     var activeTabId by remember { mutableLongStateOf(1L) }
     val activeTab = tabs.firstOrNull { it.id == activeTabId } ?: tabs.first()
@@ -296,16 +296,16 @@ fun BrowserScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = {
                             val newId = System.currentTimeMillis()
-                            tabs = tabs + BrowserTab(newId, "New Tab", settings.homepageUrl, false)
+                            tabs = tabs + BrowserTab(newId, "New Tab", appSettings.homepageUrl, false)
                             activeTabId = newId
-                            webViewRef?.loadUrl(settings.homepageUrl)
+                            webViewRef?.loadUrl(appSettings.homepageUrl)
                             showTabsDialog = false
                         }) { Text("+ Tab") }
                         OutlinedButton(onClick = {
                             val newId = System.currentTimeMillis()
-                            tabs = tabs + BrowserTab(newId, "Private Tab", settings.homepageUrl, true)
+                            tabs = tabs + BrowserTab(newId, "Private Tab", appSettings.homepageUrl, true)
                             activeTabId = newId
-                            webViewRef?.loadUrl(settings.homepageUrl)
+                            webViewRef?.loadUrl(appSettings.homepageUrl)
                             showTabsDialog = false
                         }) { Text("+ Private") }
                     }

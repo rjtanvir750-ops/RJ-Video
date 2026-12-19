@@ -158,7 +158,7 @@ fun HomeScreen(
                     val quickItems = listOf(
                         Triple("Browser", Icons.Default.Language, NavRoutes.BROWSER),
                         Triple("Downloads", Icons.Default.Download, NavRoutes.DOWNLOADS),
-                        Triple("Studio", Icons.Default.MovieEdit, NavRoutes.MEDIA_STUDIO),
+                        Triple("Studio", Icons.Default.Movie, NavRoutes.MEDIA_STUDIO),
                         Triple("OCR / Trans", Icons.Default.Translate, NavRoutes.TRANSLATE_OCR),
                         Triple("Files", Icons.Default.Folder, NavRoutes.FILE_MANAGER),
                         Triple("Vault", Icons.Default.Lock, NavRoutes.VAULT),

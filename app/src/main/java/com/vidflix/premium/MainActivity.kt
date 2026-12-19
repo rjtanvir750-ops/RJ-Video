@@ -126,7 +126,7 @@ class MainActivity : AppCompatActivity() {
                         composable(NavRoutes.BROWSER) {
                             BrowserScreen(
                                 initialUrl = browserUrl,
-                                settings = settings,
+                                appSettings = settings,
                                 onBack = { navController.popBackStack() },
                                 onPlayMedia = { media ->
                                     currentMedia = media

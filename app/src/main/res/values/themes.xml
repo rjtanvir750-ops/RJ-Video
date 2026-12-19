@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RJFlix" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#080312</item>
+        <item name="android:navigationBarColor">#080312</item>
+        <item name="android:windowBackground">@drawable/rjflix_splash_bg</item>
+    </style>
+</resources>

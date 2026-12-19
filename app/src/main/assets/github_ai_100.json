@@ -1,0 +1,702 @@
+[
+  {
+    "name": "GH: hermes-agent",
+    "full_name": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "stars": 271289,
+    "desc": "The agent that grows with you"
+  },
+  {
+    "name": "GH: firecrawl",
+    "full_name": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "stars": 219867,
+    "desc": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to th"
+  },
+  {
+    "name": "GH: ollama",
+    "full_name": "ollama/ollama",
+    "url": "https://github.com/ollama/ollama",
+    "stars": 190037,
+    "desc": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models"
+  },
+  {
+    "name": "GH: AutoGPT",
+    "full_name": "Significant-Gravitas/AutoGPT",
+    "url": "https://github.com/Significant-Gravitas/AutoGPT",
+    "stars": 188481,
+    "desc": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed"
+  },
+  {
+    "name": "GH: prompts.chat",
+    "full_name": "f/prompts.chat",
+    "url": "https://github.com/f/prompts.chat",
+    "stars": 179931,
+    "desc": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and op"
+  },
+  {
+    "name": "GH: transformers",
+    "full_name": "huggingface/transformers",
+    "url": "https://github.com/huggingface/transformers",
+    "stars": 169775,
+    "desc": "\ud83e\udd17 Transformers: the model-definition framework for state-of-the-art machine learning models in text,"
+  },
+  {
+    "name": "GH: stable-diffusion-webui",
+    "full_name": "AUTOMATIC1111/stable-diffusion-webui",
+    "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+    "stars": 165437,
+    "desc": "Stable Diffusion web UI"
+  },
+  {
+    "name": "GH: dify",
+    "full_name": "langgenius/dify",
+    "url": "https://github.com/langgenius/dify",
+    "stars": 162950,
+    "desc": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative wor"
+  },
+  {
+    "name": "GH: open-webui",
+    "full_name": "open-webui/open-webui",
+    "url": "https://github.com/open-webui/open-webui",
+    "stars": 160933,
+    "desc": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
+  },
+  {
+    "name": "GH: langflow",
+    "full_name": "langflow-ai/langflow",
+    "url": "https://github.com/langflow-ai/langflow",
+    "stars": 157245,
+    "desc": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows."
+  },
+  {
+    "name": "GH: ComfyUI",
+    "full_name": "Comfy-Org/ComfyUI",
+    "url": "https://github.com/Comfy-Org/ComfyUI",
+    "stars": 151106,
+    "desc": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The"
+  },
+  {
+    "name": "GH: langchain",
+    "full_name": "langchain-ai/langchain",
+    "url": "https://github.com/langchain-ai/langchain",
+    "stars": 150726,
+    "desc": "The agent engineering platform."
+  },
+  {
+    "name": "GH: MoneyPrinterTurbo",
+    "full_name": "harry0703/MoneyPrinterTurbo",
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "stars": 148989,
+    "desc": "\u5229\u7528 AI \u5927\u6a21\u578b\u548c\u81ea\u52a8\u5316\u5de5\u4f5c\u6d41\uff0c\u6839\u636e\u4e3b\u9898\u6216\u5173\u952e\u8bcd\u4e00\u952e\u751f\u6210\u9ad8\u6e05\u77ed\u89c6\u9891\u3002Generate HD short videos from a topic or keyword with an automate"
+  },
+  {
+    "name": "GH: VoiceStudio",
+    "full_name": "debpalash/VoiceStudio",
+    "url": "https://github.com/debpalash/VoiceStudio",
+    "stars": 126600,
+    "desc": "VoiceStudio is the open-source, fully-local ElevenLabs alternative \u2014 voice cloning, voice design, vi"
+  },
+  {
+    "name": "GH: TradingAgents",
+    "full_name": "TauricResearch/TradingAgents",
+    "url": "https://github.com/TauricResearch/TradingAgents",
+    "stars": 126207,
+    "desc": "TradingAgents: Towards Agentic Finance Research"
+  },
+  {
+    "name": "GH: browser-use",
+    "full_name": "browser-use/browser-use",
+    "url": "https://github.com/browser-use/browser-use",
+    "stars": 123342,
+    "desc": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7."
+  },
+  {
+    "name": "GH: LLMs-from-scratch",
+    "full_name": "rasbt/LLMs-from-scratch",
+    "url": "https://github.com/rasbt/LLMs-from-scratch",
+    "stars": 109910,
+    "desc": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step"
+  },
+  {
+    "name": "GH: vllm",
+    "full_name": "vllm-project/vllm",
+    "url": "https://github.com/vllm-project/vllm",
+    "stars": 98763,
+    "desc": "A high-throughput and memory-efficient inference and serving engine for LLMs"
+  },
+  {
+    "name": "GH: OpenHands",
+    "full_name": "OpenHands/OpenHands",
+    "url": "https://github.com/OpenHands/OpenHands",
+    "stars": 95451,
+    "desc": "\ud83d\ude4c OpenHands: AI-Driven Development"
+  },
+  {
+    "name": "GH: hello-agents",
+    "full_name": "datawhalechina/hello-agents",
+    "url": "https://github.com/datawhalechina/hello-agents",
+    "stars": 89832,
+    "desc": "\ud83d\udcda \u300a\u4ece\u96f6\u5f00\u59cb\u6784\u5efa\u667a\u80fd\u4f53\u300b\u2014\u2014\u4ece\u96f6\u5f00\u59cb\u7684\u667a\u80fd\u4f53\u539f\u7406\u4e0e\u5b9e\u8df5\u6559\u7a0b"
+  },
+  {
+    "name": "GH: crawl4ai",
+    "full_name": "unclecode/crawl4ai",
+    "url": "https://github.com/unclecode/crawl4ai",
+    "stars": 88928,
+    "desc": "Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API k"
+  },
+  {
+    "name": "GH: OpenMontage",
+    "full_name": "OpenMontageInc/OpenMontage",
+    "url": "https://github.com/OpenMontageInc/OpenMontage",
+    "stars": 87275,
+    "desc": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700"
+  },
+  {
+    "name": "GH: deer-flow",
+    "full_name": "bytedance/deer-flow",
+    "url": "https://github.com/bytedance/deer-flow",
+    "stars": 86404,
+    "desc": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of"
+  },
+  {
+    "name": "GH: llm-course",
+    "full_name": "mlabonne/llm-course",
+    "url": "https://github.com/mlabonne/llm-course",
+    "stars": 85684,
+    "desc": "Course to get into Large Language Models (LLMs) with roadmaps and Colab notebooks."
+  },
+  {
+    "name": "GH: unsloth",
+    "full_name": "unslothai/unsloth",
+    "url": "https://github.com/unslothai/unsloth",
+    "stars": 83742,
+    "desc": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniM"
+  },
+  {
+    "name": "GH: ai-engineering-from-scratch",
+    "full_name": "rohitg00/ai-engineering-from-scratch",
+    "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+    "stars": 83130,
+    "desc": "Learn AI Engineering! Learn it. Build it. Ship it for others."
+  },
+  {
+    "name": "GH: humanizer",
+    "full_name": "blader/humanizer",
+    "url": "https://github.com/blader/humanizer",
+    "stars": 80055,
+    "desc": "Agent skill that removes signs of AI-generated writing from text"
+  },
+  {
+    "name": "GH: daily_stock_analysis",
+    "full_name": "ZhuLinsen/daily_stock_analysis",
+    "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+    "stars": 77261,
+    "desc": "LLM \u9a71\u52a8\u7684\u591a\u5e02\u573a\u80a1\u7968\u667a\u80fd\u5206\u6790\u7cfb\u7edf\uff1a\u591a\u6e90\u884c\u60c5\u3001\u5b9e\u65f6\u65b0\u95fb\u3001\u51b3\u7b56\u770b\u677f\u4e0e\u81ea\u52a8\u63a8\u9001\uff0c\u652f\u6301\u96f6\u6210\u672c\u5b9a\u65f6\u8fd0\u884c\u3002  LLM-powered multi-market stock analysis system wi"
+  },
+  {
+    "name": "GH: LlamaFactory",
+    "full_name": "hiyouga/LlamaFactory",
+    "url": "https://github.com/hiyouga/LlamaFactory",
+    "stars": 76535,
+    "desc": "Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)"
+  },
+  {
+    "name": "GH: system_prompts_leaks",
+    "full_name": "asgeirtj/system_prompts_leaks",
+    "url": "https://github.com/asgeirtj/system_prompts_leaks",
+    "stars": 74581,
+    "desc": "Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular"
+  },
+  {
+    "name": "GH: gpt_academic",
+    "full_name": "binary-husky/gpt_academic",
+    "url": "https://github.com/binary-husky/gpt_academic",
+    "stars": 71773,
+    "desc": "\u4e3aGPT/GLM\u7b49LLM\u5927\u8bed\u8a00\u6a21\u578b\u63d0\u4f9b\u5b9e\u7528\u5316\u4ea4\u4e92\u63a5\u53e3\uff0c\u7279\u522b\u4f18\u5316\u8bba\u6587\u9605\u8bfb/\u6da6\u8272/\u5199\u4f5c\u4f53\u9a8c\uff0c\u6a21\u5757\u5316\u8bbe\u8ba1\uff0c\u652f\u6301\u81ea\u5b9a\u4e49\u5feb\u6377\u6309\u94ae&\u51fd\u6570\u63d2\u4ef6\uff0c\u652f\u6301Python\u548cC++\u7b49\u9879\u76ee\u5256\u6790&\u81ea\u8bd1\u89e3\u529f\u80fd\uff0cPDF/LaTex\u8bba\u6587"
+  },
+  {
+    "name": "GH: MetaGPT",
+    "full_name": "FoundationAgents/MetaGPT",
+    "url": "https://github.com/FoundationAgents/MetaGPT",
+    "stars": 71633,
+    "desc": "\ud83c\udf1f The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming"
+  },
+  {
+    "name": "GH: mem0",
+    "full_name": "mem0ai/mem0",
+    "url": "https://github.com/mem0ai/mem0",
+    "stars": 70423,
+    "desc": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that "
+  },
+  {
+    "name": "GH: anything-llm",
+    "full_name": "Mintplex-Labs/anything-llm",
+    "url": "https://github.com/Mintplex-Labs/anything-llm",
+    "stars": 69163,
+    "desc": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-fi"
+  },
+  {
+    "name": "GH: context7",
+    "full_name": "upstash/context7",
+    "url": "https://github.com/upstash/context7",
+    "stars": 66333,
+    "desc": "Context7 Platform -- Up-to-date docs for AI agents"
+  },
+  {
+    "name": "GH: litellm",
+    "full_name": "BerriAI/litellm",
+    "url": "https://github.com/BerriAI/litellm",
+    "stars": 65013,
+    "desc": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) "
+  },
+  {
+    "name": "GH: GPT-SoVITS",
+    "full_name": "bilibili/GPT-SoVITS",
+    "url": "https://github.com/bilibili/GPT-SoVITS",
+    "stars": 64565,
+    "desc": "1 min voice data can also be used to train a good TTS model! (few shot voice cloning)"
+  },
+  {
+    "name": "GH: TrendRadar",
+    "full_name": "sansan0/TrendRadar",
+    "url": "https://github.com/sansan0/TrendRadar",
+    "stars": 64350,
+    "desc": "\u2b50AI-driven public opinion & trend monitor with multi-platform aggregation, RSS, web search, MCP & sm"
+  },
+  {
+    "name": "GH: ai-agent-book",
+    "full_name": "bojieli/ai-agent-book",
+    "url": "https://github.com/bojieli/ai-agent-book",
+    "stars": 61425,
+    "desc": "\u300a\u6df1\u5165\u7406\u89e3 AI Agent\uff1a\u8bbe\u8ba1\u539f\u7406\u4e0e\u5de5\u7a0b\u5b9e\u8df5\u300b\uff08\u674e\u535a\u6770 \u8457\uff09\u5f00\u6e90\u4e3b\u4ed3\u5e93\uff1a\u5168\u4e66\u6b63\u6587\u3001\u7f16\u8bd1\u7248 PDF \u4e0e\u6309\u7ae0\u914d\u5957\u4ee3\u7801"
+  },
+  {
+    "name": "GH: mempalace",
+    "full_name": "MemPalace/mempalace",
+    "url": "https://github.com/MemPalace/mempalace",
+    "stars": 60927,
+    "desc": "The best-benchmarked open-source AI memory system. And it's free."
+  },
+  {
+    "name": "GH: awesome-claude-code",
+    "full_name": "hesreallyhim/awesome-claude-code",
+    "url": "https://github.com/hesreallyhim/awesome-claude-code",
+    "stars": 59943,
+    "desc": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the"
+  },
+  {
+    "name": "GH: serviette",
+    "full_name": "pathwaycom/serviette",
+    "url": "https://github.com/pathwaycom/serviette",
+    "stars": 58600,
+    "desc": "A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. "
+  },
+  {
+    "name": "GH: whisper.cpp",
+    "full_name": "ggml-org/whisper.cpp",
+    "url": "https://github.com/ggml-org/whisper.cpp",
+    "stars": 56133,
+    "desc": "Port of OpenAI's Whisper model in C/C++"
+  },
+  {
+    "name": "GH: Flowise",
+    "full_name": "FlowiseAI/Flowise",
+    "url": "https://github.com/FlowiseAI/Flowise",
+    "stars": 55614,
+    "desc": "Build AI Agents, Visually"
+  },
+  {
+    "name": "GH: cherry-studio",
+    "full_name": "CherryHQ/cherry-studio",
+    "url": "https://github.com/CherryHQ/cherry-studio",
+    "stars": 54382,
+    "desc": "Your AI workspace for models, agents, and productivity."
+  },
+  {
+    "name": "GH: llama_index",
+    "full_name": "run-llama/llama_index",
+    "url": "https://github.com/run-llama/llama_index",
+    "stars": 53243,
+    "desc": "LlamaIndex is the document processing platform for AI"
+  },
+  {
+    "name": "GH: LocalAI",
+    "full_name": "mudler/LocalAI",
+    "url": "https://github.com/mudler/LocalAI",
+    "stars": 50841,
+    "desc": "LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any har"
+  },
+  {
+    "name": "GH: dsh-Go",
+    "full_name": "ccch1mneyyy/dsh-Go",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "stars": 50330,
+    "desc": "dsh-go \u2014 DeepSeek Harness \u88c5\u8fdb\u53e3\u888b\uff1a\u624b\u673a\u672c\u673a\u8fd0\u884c\uff0c\u4e5f\u80fd\u9065\u63a7\u4f60\u7684\u7535\u8111\u3002"
+  },
+  {
+    "name": "GH: TTS",
+    "full_name": "coqui-ai/TTS",
+    "url": "https://github.com/coqui-ai/TTS",
+    "stars": 46338,
+    "desc": "\ud83d\udc38\ud83d\udcac - a deep learning toolkit for Text-to-Speech, battle-tested in research and production"
+  },
+  {
+    "name": "GH: ray",
+    "full_name": "ray-project/ray",
+    "url": "https://github.com/ray-project/ray",
+    "stars": 44514,
+    "desc": "Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries fo"
+  },
+  {
+    "name": "GH: VoxCPM",
+    "full_name": "OpenBMB/VoxCPM",
+    "url": "https://github.com/OpenBMB/VoxCPM",
+    "stars": 44042,
+    "desc": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-L"
+  },
+  {
+    "name": "GH: LightRAG",
+    "full_name": "HKUDS/LightRAG",
+    "url": "https://github.com/HKUDS/LightRAG",
+    "stars": 41148,
+    "desc": "[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation"
+  },
+  {
+    "name": "GH: ChatTTS",
+    "full_name": "2noise/ChatTTS",
+    "url": "https://github.com/2noise/ChatTTS",
+    "stars": 40067,
+    "desc": "A generative speech model for daily dialogue."
+  },
+  {
+    "name": "GH: langextract",
+    "full_name": "google/langextract",
+    "url": "https://github.com/google/langextract",
+    "stars": 39694,
+    "desc": "A Python library for extracting structured information from unstructured text using LLMs with precis"
+  },
+  {
+    "name": "GH: UI-TARS-desktop",
+    "full_name": "bytedance/UI-TARS-desktop",
+    "url": "https://github.com/bytedance/UI-TARS-desktop",
+    "stars": 39598,
+    "desc": "The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI Models and Agent Infra"
+  },
+  {
+    "name": "GH: Open-Generative-AI",
+    "full_name": "Anil-matcha/Open-Generative-AI",
+    "url": "https://github.com/Anil-matcha/Open-Generative-AI",
+    "stars": 38747,
+    "desc": "Uncensored AI Image & Video Generator \u2014 Free AI image & video generation studio with 800+ models (Fl"
+  },
+  {
+    "name": "GH: langfuse",
+    "full_name": "langfuse/langfuse",
+    "url": "https://github.com/langfuse/langfuse",
+    "stars": 38533,
+    "desc": "\ud83e\udea2 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill mana"
+  },
+  {
+    "name": "GH: OpenVoice",
+    "full_name": "myshell-ai/OpenVoice",
+    "url": "https://github.com/myshell-ai/OpenVoice",
+    "stars": 38434,
+    "desc": "Instant voice cloning by MIT and MyShell. Audio foundation model."
+  },
+  {
+    "name": "GH: agentscope",
+    "full_name": "agentscope-ai/agentscope",
+    "url": "https://github.com/agentscope-ai/agentscope",
+    "stars": 37495,
+    "desc": "Build and run agents you can see, understand and trust."
+  },
+  {
+    "name": "GH: MockingBird",
+    "full_name": "babysor/MockingBird",
+    "url": "https://github.com/babysor/MockingBird",
+    "stars": 36851,
+    "desc": "\ud83d\ude80Clone a voice in 5 seconds to generate arbitrary speech in real-time"
+  },
+  {
+    "name": "GH: diffusers",
+    "full_name": "huggingface/diffusers",
+    "url": "https://github.com/huggingface/diffusers",
+    "stars": 35097,
+    "desc": "\ud83e\udd17 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch."
+  },
+  {
+    "name": "GH: storm",
+    "full_name": "stanford-oval/storm",
+    "url": "https://github.com/stanford-oval/storm",
+    "stars": 32047,
+    "desc": "An LLM-powered knowledge curation system that researches a topic and generates a full-length report "
+  },
+  {
+    "name": "GH: Hands-On-Large-Language-Mode",
+    "full_name": "HandsOnLLM/Hands-On-Large-Language-Models",
+    "url": "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models",
+    "stars": 30658,
+    "desc": "Official code repo for the O'Reilly Book - \"Hands-On Large Language Models\""
+  },
+  {
+    "name": "GH: awesome-generative-ai-guide",
+    "full_name": "aishwaryanr/awesome-generative-ai-guide",
+    "url": "https://github.com/aishwaryanr/awesome-generative-ai-guide",
+    "stars": 30616,
+    "desc": "A one stop repository for generative AI research updates, interview resources, notebooks and much mo"
+  },
+  {
+    "name": "GH: InvokeAI",
+    "full_name": "invoke-ai/InvokeAI",
+    "url": "https://github.com/invoke-ai/InvokeAI",
+    "stars": 29339,
+    "desc": "Invoke is a leading creative engine that uses image and video generation models to empower professio"
+  },
+  {
+    "name": "GH: faster-whisper",
+    "full_name": "SYSTRAN/faster-whisper",
+    "url": "https://github.com/SYSTRAN/faster-whisper",
+    "stars": 27470,
+    "desc": "Faster Whisper transcription with CTranslate2"
+  },
+  {
+    "name": "GH: haystack",
+    "full_name": "deepset-ai/haystack",
+    "url": "https://github.com/deepset-ai/haystack",
+    "stars": 27215,
+    "desc": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applica"
+  },
+  {
+    "name": "GH: DeepSpeech",
+    "full_name": "mozilla/DeepSpeech",
+    "url": "https://github.com/mozilla/DeepSpeech",
+    "stars": 26763,
+    "desc": "DeepSpeech is an open source embedded (offline, on-device) speech-to-text engine which can run in re"
+  },
+  {
+    "name": "GH: whisperX",
+    "full_name": "m-bain/whisperX",
+    "url": "https://github.com/m-bain/whisperX",
+    "stars": 26746,
+    "desc": "WhisperX:  Automatic Speech Recognition with Word-level Timestamps (& Diarization)"
+  },
+  {
+    "name": "GH: index-tts",
+    "full_name": "index-tts/index-tts",
+    "url": "https://github.com/index-tts/index-tts",
+    "stars": 25546,
+    "desc": "An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System"
+  },
+  {
+    "name": "GH: LLaVA",
+    "full_name": "haotian-liu/LLaVA",
+    "url": "https://github.com/haotian-liu/LLaVA",
+    "stars": 25101,
+    "desc": "[NeurIPS'23 Oral] Visual Instruction Tuning (LLaVA) built towards GPT-4V level capabilities and beyo"
+  },
+  {
+    "name": "GH: CosyVoice",
+    "full_name": "QwenAudio/CosyVoice",
+    "url": "https://github.com/QwenAudio/CosyVoice",
+    "stars": 24733,
+    "desc": "Multi-lingual large voice generation model, providing inference, training and deployment full-stack "
+  },
+  {
+    "name": "GH: Toonflow-app",
+    "full_name": "HBAI-Ltd/Toonflow-app",
+    "url": "https://github.com/HBAI-Ltd/Toonflow-app",
+    "stars": 24326,
+    "desc": "\u77ed\u5267\u3001\u6f2b\u5267\u5236\u4f5c\u5de5\u5177 Toonflow\uff1a\u5f00\u6e90 AI \u89c6\u9891\u521b\u4f5c\u5e73\u53f0\uff0c\u96c6\u6210\u5267\u672c\u521b\u4f5c\u3001\u667a\u80fd\u5206\u955c\u3001\u89d2\u8272\u4e0e\u573a\u666f\u8d44\u4ea7\u7ba1\u7406\u3001\u56fe\u50cf\u751f\u6210\u548c\u89c6\u9891\u751f\u6210\u3002\u878d\u5408\u65e0\u9650\u753b\u5e03\u3001AI Agent \u4e0e\u53ef\u89c6\u5316\u5de5\u4f5c\u6d41\uff0c\u652f\u6301\u672c\u5730\u90e8\u7f72\u3001\u81ea\u9009\u6a21\u578b\u3001"
+  },
+  {
+    "name": "GH: IOPaint",
+    "full_name": "Sanster/IOPaint",
+    "url": "https://github.com/Sanster/IOPaint",
+    "stars": 23281,
+    "desc": "Image inpainting tool powered by SOTA AI Model. Remove any unwanted object, defect, people from your"
+  },
+  {
+    "name": "GH: screenpipe",
+    "full_name": "screenpipe/screenpipe",
+    "url": "https://github.com/screenpipe/screenpipe",
+    "stars": 22760,
+    "desc": "YC (S26) | Screenpipe finds the work worth automating | Continuously record computer work locally, d"
+  },
+  {
+    "name": "GH: awesome-ai-engineering",
+    "full_name": "dipakkr/awesome-ai-engineering",
+    "url": "https://github.com/dipakkr/awesome-ai-engineering",
+    "stars": 22719,
+    "desc": "\ud83d\ude80 A curated collection of AI engineering resources, roadmaps, tools, and projects covering LLMs, RAG"
+  },
+  {
+    "name": "GH: unilm",
+    "full_name": "microsoft/unilm",
+    "url": "https://github.com/microsoft/unilm",
+    "stars": 22257,
+    "desc": "Large-scale Self-supervised Pre-training Across Tasks, Languages, and Modalities"
+  },
+  {
+    "name": "GH: Qwen",
+    "full_name": "QwenLM/Qwen",
+    "url": "https://github.com/QwenLM/Qwen",
+    "stars": 22164,
+    "desc": "The official repo of Qwen (\u901a\u4e49\u5343\u95ee) chat & pretrained large language model proposed by Alibaba Cloud."
+  },
+  {
+    "name": "GH: serve",
+    "full_name": "jina-ai/serve",
+    "url": "https://github.com/jina-ai/serve",
+    "stars": 21847,
+    "desc": "\u2601\ufe0f Build multimodal AI applications with cloud-native stack"
+  },
+  {
+    "name": "GH: FinGPT",
+    "full_name": "AI4Finance-Foundation/FinGPT",
+    "url": "https://github.com/AI4Finance-Foundation/FinGPT",
+    "stars": 21800,
+    "desc": "FinGPT: Open-Source Financial Large Language Models!  Revolutionize \ud83d\udd25    We release the trained mode"
+  },
+  {
+    "name": "GH: FunASR",
+    "full_name": "modelscope/FunASR",
+    "url": "https://github.com/modelscope/FunASR",
+    "stars": 21291,
+    "desc": "Open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, spe"
+  },
+  {
+    "name": "GH: pyvideotrans",
+    "full_name": "jianchang512/pyvideotrans",
+    "url": "https://github.com/jianchang512/pyvideotrans",
+    "stars": 20060,
+    "desc": "Translate the video from one language to another and embed dubbing & subtitles."
+  },
+  {
+    "name": "GH: dia",
+    "full_name": "nari-labs/dia",
+    "url": "https://github.com/nari-labs/dia",
+    "stars": 19445,
+    "desc": "A TTS model capable of generating ultra-realistic dialogue in one pass."
+  },
+  {
+    "name": "GH: Chinese-LLaMA-Alpaca",
+    "full_name": "ymcui/Chinese-LLaMA-Alpaca",
+    "url": "https://github.com/ymcui/Chinese-LLaMA-Alpaca",
+    "stars": 18914,
+    "desc": "\u4e2d\u6587LLaMA&Alpaca\u5927\u8bed\u8a00\u6a21\u578b+\u672c\u5730CPU/GPU\u8bad\u7ec3\u90e8\u7f72 (Chinese LLaMA & Alpaca LLMs)"
+  },
+  {
+    "name": "GH: Megatron-LM",
+    "full_name": "NVIDIA/Megatron-LM",
+    "url": "https://github.com/NVIDIA/Megatron-LM",
+    "stars": 18728,
+    "desc": "Framework for distributed pre-training and post-training of generative AI models."
+  },
+  {
+    "name": "GH: camel",
+    "full_name": "camel-ai/camel",
+    "url": "https://github.com/camel-ai/camel",
+    "stars": 18111,
+    "desc": "\ud83d\udc2b CAMEL: The first and the best multi-agent framework. Finding the Scaling Law of Agents. https://ww"
+  },
+  {
+    "name": "GH: Awesome-Multimodal-Large-Lan",
+    "full_name": "BradyFU/Awesome-Multimodal-Large-Language-Models",
+    "url": "https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models",
+    "stars": 18099,
+    "desc": ":sparkles::sparkles:Latest Advances on Multimodal Large Language Models"
+  },
+  {
+    "name": "GH: generative-ai",
+    "full_name": "GoogleCloudPlatform/generative-ai",
+    "url": "https://github.com/GoogleCloudPlatform/generative-ai",
+    "stars": 18093,
+    "desc": "Sample code and notebooks for Generative AI on Google Cloud, with Gemini platform"
+  },
+  {
+    "name": "GH: leon",
+    "full_name": "leon-ai/leon",
+    "url": "https://github.com/leon-ai/leon",
+    "stars": 17777,
+    "desc": "\ud83e\udde0 Leon is your open-source personal assistant."
+  },
+  {
+    "name": "GH: Janus",
+    "full_name": "deepseek-ai/Janus",
+    "url": "https://github.com/deepseek-ai/Janus",
+    "stars": 17775,
+    "desc": "Janus-Series: Unified Multimodal Understanding and Generation Models"
+  },
+  {
+    "name": "GH: awesome-gpt-image-2-API-Prom",
+    "full_name": "Evolink-AI/awesome-gpt-image-2-API-Prompts",
+    "url": "https://github.com/Evolink-AI/awesome-gpt-image-2-API-Prompts",
+    "stars": 17476,
+    "desc": "GPT-Image-2 API and Prompts"
+  },
+  {
+    "name": "GH: PentestGPT",
+    "full_name": "GreyDGL/PentestGPT",
+    "url": "https://github.com/GreyDGL/PentestGPT",
+    "stars": 16866,
+    "desc": "Automated Penetration Testing Agentic Framework Powered by Large Language Models"
+  },
+  {
+    "name": "GH: sherpa-onnx",
+    "full_name": "k2-fsa/sherpa-onnx",
+    "url": "https://github.com/k2-fsa/sherpa-onnx",
+    "stars": 16597,
+    "desc": "Speech-to-text, text-to-speech, speaker diarization, speech enhancement, source separation, and VAD "
+  },
+  {
+    "name": "GH: ms-swift",
+    "full_name": "modelscope/ms-swift",
+    "url": "https://github.com/modelscope/ms-swift",
+    "stars": 16306,
+    "desc": "Use PEFT or Full-parameter to CPT/SFT/DPO/GRPO 600+ LLMs (Qwen3.8, DeepSeek-V4, GLM-5.1, InternLM3, "
+  },
+  {
+    "name": "GH: stable-diffusion-webui-colab",
+    "full_name": "camenduru/stable-diffusion-webui-colab",
+    "url": "https://github.com/camenduru/stable-diffusion-webui-colab",
+    "stars": 15876,
+    "desc": "stable diffusion webui colab"
+  },
+  {
+    "name": "GH: Hunyuan3D-2",
+    "full_name": "Tencent-Hunyuan/Hunyuan3D-2",
+    "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+    "stars": 15790,
+    "desc": "High-Resolution 3D Assets Generation with Large Scale Hunyuan3D Diffusion Models."
+  },
+  {
+    "name": "GH: kaldi",
+    "full_name": "kaldi-asr/kaldi",
+    "url": "https://github.com/kaldi-asr/kaldi",
+    "stars": 15518,
+    "desc": "kaldi-asr/kaldi is the official location of the Kaldi project."
+  },
+  {
+    "name": "GH: ChatGLM2-6B",
+    "full_name": "zai-org/ChatGLM2-6B",
+    "url": "https://github.com/zai-org/ChatGLM2-6B",
+    "stars": 15465,
+    "desc": "ChatGLM2-6B: An Open Bilingual Chat LLM | \u5f00\u6e90\u53cc\u8bed\u5bf9\u8bdd\u8bed\u8a00\u6a21\u578b"
+  },
+  {
+    "name": "GH: vosk-api",
+    "full_name": "alphacep/vosk-api",
+    "url": "https://github.com/alphacep/vosk-api",
+    "stars": 15320,
+    "desc": "Offline speech recognition API for Android, iOS, Raspberry Pi and servers with Python, Java, C# and "
+  },
+  {
+    "name": "GH: DeepLearningExamples",
+    "full_name": "NVIDIA/DeepLearningExamples",
+    "url": "https://github.com/NVIDIA/DeepLearningExamples",
+    "stars": 14899,
+    "desc": "State-of-the-Art Deep Learning scripts organized by models - easy to train and deploy with reproduci"
+  }
+]

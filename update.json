@@ -1,17 +1,17 @@
 {
-  "versionCode": 2000000,
-  "versionName": "2.0.0",
-  "tag": "v2.0.0",
-  "apkUrl": "https://github.com/rjtanvir750-ops/RJ-Video/releases/download/v2.0.0/RJFlix-v2.0.0.apk",
-  "sha256": "7f33894b9b3555045b5adae761d5da65cfd93079ae618096f828d12e41eb3f15",
-  "size": 128287955,
-  "pageUrl": "https://github.com/rjtanvir750-ops/RJ-Video/releases/tag/v2.0.0",
-  "notes": "RJFlix v2.0.0 — Full Kotlin/Jetpack Compose rebuild with RJFlix logo & splash, Media3 4K/HLS/DASH player + Equalizer + PiP, Multi-tab Browser + Media Sniffer, Resumable Download Manager, 100 Free AI Tools, 100 GitHub AI Repos + Live Repo Browser, Media Studio, ML Kit OCR & Translation, File Manager, Biometric Private Vault, Recycle Bin, Torrent/Magnet Parser & Network Speed Test.",
+  "versionCode": 2001000,
+  "versionName": "2.1.0",
+  "tag": "v2.1.0",
+  "apkUrl": "https://github.com/rjtanvir750-ops/RJ-Video/releases/download/v2.1.0/RJFlix-v2.1.0.apk",
+  "sha256": "b290330e39763dfece93300c807fbad785aea9c2c839db556080ce6066fc22d7",
+  "size": 128324916,
+  "pageUrl": "https://github.com/rjtanvir750-ops/RJ-Video/releases/tag/v2.1.0",
+  "notes": "RJFlix v2.1.0 — Live video feed with Pull-to-Refresh & real 720p thumbnails, OkHttp ExoPlayer fix for Source error + browser fallback, Status Saver & Collection, clickable Platforms directory, and Bangla/English UI translation.",
   "apks": {
     "arm64-v8a": {
-      "url": "https://github.com/rjtanvir750-ops/RJ-Video/releases/download/v2.0.0/RJFlix-v2.0.0.apk",
-      "sha256": "7f33894b9b3555045b5adae761d5da65cfd93079ae618096f828d12e41eb3f15",
-      "size": 128287955
+      "url": "https://github.com/rjtanvir750-ops/RJ-Video/releases/download/v2.1.0/RJFlix-v2.1.0.apk",
+      "sha256": "b290330e39763dfece93300c807fbad785aea9c2c839db556080ce6066fc22d7",
+      "size": 128324916
     }
   }
 }

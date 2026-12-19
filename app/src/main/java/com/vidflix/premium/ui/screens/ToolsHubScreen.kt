@@ -6,6 +6,7 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -34,7 +35,10 @@ import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ToolsHubScreen(onBack: () -> Unit) {
+fun ToolsHubScreen(
+    onBack: () -> Unit,
+    onOpenInBrowser: (String) -> Unit
+) {
     val context = LocalContext.current
     val app = context.applicationContext as RJFlixApp
     val scope = rememberCoroutineScope()
@@ -296,11 +300,32 @@ fun ToolsHubScreen(onBack: () -> Unit) {
                 4 -> {
                     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(CatalogRepository.supportedPlatforms) { p ->
-                            Card(modifier = Modifier.fillMaxWidth()) {
-                                Column(modifier = Modifier.padding(12.dp)) {
-                                    Text("${p.name} (${p.status})", fontWeight = FontWeight.Bold)
-                                    Text("${p.category} • ${p.domain}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                                    Text(p.notes, style = MaterialTheme.typography.bodySmall)
+                            val launchUrl = when {
+                                p.domain.contains(".") -> "https://${p.domain}"
+                                else -> null
+                            }
+                            Card(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(
+                                        if (launchUrl != null) Modifier.clickable { onOpenInBrowser(launchUrl) }
+                                        else Modifier
+                                    )
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text("${p.name} (${p.status})", fontWeight = FontWeight.Bold)
+                                        Text("${p.category} • ${p.domain}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                        Text(p.notes, style = MaterialTheme.typography.bodySmall)
+                                    }
+                                    if (launchUrl != null) {
+                                        TextButton(onClick = { onOpenInBrowser(launchUrl) }) {
+                                            Text("Open")
+                                        }
+                                    }
                                 }
                             }
                         }

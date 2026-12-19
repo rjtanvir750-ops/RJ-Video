@@ -13,8 +13,8 @@ android {
         applicationId = "com.vidflix.premium"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2000000
-        versionName = "2.0.0"
+        versionCode = 2001000
+        versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -84,6 +84,7 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-dash:1.5.1")
     implementation("androidx.media3:media3-ui:1.5.1")
     implementation("androidx.media3:media3-session:1.5.1")
+    implementation("androidx.media3:media3-datasource-okhttp:1.5.1")
 
     // Networking & Image Loading
     implementation("com.squareup.okhttp3:okhttp:4.12.0")

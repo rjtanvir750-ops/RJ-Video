@@ -31,13 +31,16 @@ import androidx.media3.common.MediaItem as ExoMediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.vidflix.premium.RJFlixApp
 import com.vidflix.premium.data.CatalogRepository
 import com.vidflix.premium.data.model.MediaItem
 import com.vidflix.premium.data.model.PlaybackHistoryEntity
+import com.vidflix.premium.network.LiveVideoFeedClient
 import com.vidflix.premium.ui.util.Formatters
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -47,7 +50,8 @@ import kotlinx.coroutines.launch
 fun PlayerScreen(
     mediaItem: MediaItem,
     onBack: () -> Unit,
-    onSelectRelated: (MediaItem) -> Unit
+    onSelectRelated: (MediaItem) -> Unit,
+    onOpenInBrowser: (String) -> Unit
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
@@ -64,12 +68,23 @@ fun PlayerScreen(
     var sleepTimerMinutes by remember { mutableIntStateOf(0) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
+    var resolvedUrl by remember(mediaItem.streamUrl) { mutableStateOf<String?>(null) }
+
     val exoPlayer = remember(mediaItem.streamUrl) {
-        ExoPlayer.Builder(context).build().apply {
-            setMediaItem(ExoMediaItem.fromUri(mediaItem.streamUrl))
-            prepare()
-            playWhenReady = true
-        }
+        val dataSourceFactory = OkHttpDataSource.Factory(LiveVideoFeedClient.sharedOkHttpClient)
+            .setUserAgent("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/124.0.0.0 Mobile Safari/537.36")
+        ExoPlayer.Builder(context)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
+            .build()
+    }
+
+    LaunchedEffect(mediaItem.streamUrl) {
+        errorMsg = null
+        val target = LiveVideoFeedClient.resolvePlayableUrl(mediaItem.streamUrl)
+        resolvedUrl = target
+        exoPlayer.setMediaItem(ExoMediaItem.fromUri(target))
+        exoPlayer.prepare()
+        exoPlayer.playWhenReady = true
     }
 
     // Audio Equalizer & Bass Boost attached to player audio session
@@ -220,11 +235,21 @@ fun PlayerScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(errorMsg ?: "", modifier = Modifier.weight(1f))
-                    Button(onClick = {
-                        errorMsg = null
-                        exoPlayer.prepare()
-                        exoPlayer.play()
-                    }) { Text("Retry") }
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Button(onClick = {
+                            errorMsg = null
+                            exoPlayer.prepare()
+                            exoPlayer.play()
+                        }) { Text("Retry") }
+                        OutlinedButton(onClick = {
+                            val webUrl = if (mediaItem.streamUrl.startsWith("dm:")) {
+                                "https://www.dailymotion.com/video/${mediaItem.streamUrl.removePrefix("dm:")}"
+                            } else {
+                                resolvedUrl ?: mediaItem.streamUrl
+                            }
+                            onOpenInBrowser(webUrl)
+                        }) { Text("Browser") }
+                    }
                 }
             }
         }

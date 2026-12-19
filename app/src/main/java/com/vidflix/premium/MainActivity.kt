@@ -20,6 +20,7 @@ import com.vidflix.premium.data.prefs.AppSettings
 import com.vidflix.premium.ui.NavRoutes
 import com.vidflix.premium.ui.screens.*
 import com.vidflix.premium.ui.theme.RJFlixTheme
+import com.vidflix.premium.ui.util.getStrings
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,13 +49,14 @@ class MainActivity : AppCompatActivity() {
                 Scaffold(
                     bottomBar = {
                         if (showBottomBar) {
+                            val strings = getStrings(settings.language)
                             NavigationBar {
                                 val navItems = listOf(
-                                    Triple(NavRoutes.HOME, "Home", Icons.Default.Home),
-                                    Triple(NavRoutes.BROWSER, "Browser", Icons.Default.Language),
-                                    Triple(NavRoutes.AI_HUB, "AI Hub", Icons.Default.AutoAwesome),
-                                    Triple(NavRoutes.DOWNLOADS, "Downloads", Icons.Default.Download),
-                                    Triple(NavRoutes.TOOLS_HUB, "Tools", Icons.Default.Build)
+                                    Triple(NavRoutes.HOME, strings.home, Icons.Default.Home),
+                                    Triple(NavRoutes.BROWSER, strings.browser, Icons.Default.Language),
+                                    Triple(NavRoutes.AI_HUB, strings.aiHub, Icons.Default.AutoAwesome),
+                                    Triple(NavRoutes.DOWNLOADS, strings.downloads, Icons.Default.Download),
+                                    Triple(NavRoutes.TOOLS_HUB, strings.tools, Icons.Default.Build)
                                 )
                                 navItems.forEach { (route, label, icon) ->
                                     NavigationBarItem(
@@ -120,7 +122,11 @@ class MainActivity : AppCompatActivity() {
                             PlayerScreen(
                                 mediaItem = currentMedia,
                                 onBack = { navController.popBackStack() },
-                                onSelectRelated = { rel -> currentMedia = rel }
+                                onSelectRelated = { rel -> currentMedia = rel },
+                                onOpenInBrowser = { url ->
+                                    browserUrl = url
+                                    navController.navigate(NavRoutes.BROWSER)
+                                }
                             )
                         }
                         composable(NavRoutes.BROWSER) {
@@ -167,11 +173,20 @@ class MainActivity : AppCompatActivity() {
                         composable(NavRoutes.FILE_MANAGER) {
                             FileManagerScreen(onBack = { navController.popBackStack() })
                         }
+                        composable(NavRoutes.STATUS_SAVER) {
+                            StatusSaverScreen(onBack = { navController.popBackStack() })
+                        }
                         composable(NavRoutes.VAULT) {
                             VaultScreen(settings = settings, onBack = { navController.popBackStack() })
                         }
                         composable(NavRoutes.TOOLS_HUB) {
-                            ToolsHubScreen(onBack = { navController.popBackStack() })
+                            ToolsHubScreen(
+                                onBack = { navController.popBackStack() },
+                                onOpenInBrowser = { url ->
+                                    browserUrl = url
+                                    navController.navigate(NavRoutes.BROWSER)
+                                }
+                            )
                         }
                         composable(NavRoutes.SETTINGS) {
                             SettingsScreen(settings = settings, onBack = { navController.popBackStack() })

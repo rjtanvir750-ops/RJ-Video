@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,13 +26,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.vidflix.premium.R
 import com.vidflix.premium.RJFlixApp
 import com.vidflix.premium.data.CatalogRepository
 import com.vidflix.premium.data.model.MediaItem
 import com.vidflix.premium.data.prefs.AppSettings
+import com.vidflix.premium.network.LiveVideoFeedClient
 import com.vidflix.premium.ui.NavRoutes
 import com.vidflix.premium.ui.util.Formatters
+import com.vidflix.premium.ui.util.getStrings
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,21 +49,40 @@ fun HomeScreen(
     val context = LocalContext.current
     val app = context.applicationContext as RJFlixApp
     val scope = rememberCoroutineScope()
+    val strings = remember(settings.language) { getStrings(settings.language) }
+
     val history by app.database.playbackHistoryDao().observeRecent().collectAsState(initial = emptyList())
     val aiSites by app.database.aiSiteDao().observeAll().collectAsState(initial = emptyList())
     val ghRepos by app.database.githubRepoDao().observeAll().collectAsState(initial = emptyList())
 
     var selectedCategory by remember { mutableStateOf("All") }
-    var visibleCount by remember { mutableIntStateOf(6) }
+    var currentPage by remember { mutableIntStateOf(1) }
+    var liveFeed by remember { mutableStateOf<List<MediaItem>>(CatalogRepository.mediaFeed) }
+    var isRefreshing by remember { mutableStateOf(false) }
+    var feedNotice by remember { mutableStateOf<String?>(null) }
     var showCustomizeDialog by remember { mutableStateOf(false) }
 
-    val filteredFeed = remember(selectedCategory, visibleCount) {
-        val base = if (selectedCategory == "All") CatalogRepository.mediaFeed
-        else CatalogRepository.mediaFeed.filter {
-            it.category.equals(selectedCategory, ignoreCase = true) ||
-                it.quality.equals(selectedCategory, ignoreCase = true)
-        }
-        base.take(visibleCount)
+    suspend fun loadLiveFeed(category: String, page: Int, append: Boolean) {
+        isRefreshing = true
+        feedNotice = null
+        LiveVideoFeedClient.fetchFeed(category, page)
+            .onSuccess { fetched ->
+                if (fetched.isNotEmpty()) {
+                    liveFeed = if (append) (liveFeed + fetched).distinctBy { it.id } else fetched
+                }
+            }
+            .onFailure {
+                if (!append && liveFeed.isEmpty()) {
+                    liveFeed = CatalogRepository.mediaFeed
+                }
+                feedNotice = "Offline/slow network — showing cached & local catalog"
+            }
+        isRefreshing = false
+    }
+
+    LaunchedEffect(selectedCategory) {
+        currentPage = 1
+        loadLiveFeed(selectedCategory, 1, append = false)
     }
 
     Scaffold(
@@ -79,6 +102,12 @@ fun HomeScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = {
+                        currentPage++
+                        scope.launch { loadLiveFeed(selectedCategory, currentPage, append = false) }
+                    }) {
+                        Icon(Icons.Default.Refresh, contentDescription = strings.refresh)
+                    }
                     IconButton(onClick = { onNavigate(NavRoutes.SEARCH) }) {
                         Icon(Icons.Default.Search, contentDescription = "Search")
                     }
@@ -92,126 +121,141 @@ fun HomeScreen(
             )
         }
     ) { padding ->
-        LazyColumn(
+        PullToRefreshBox(
+            isRefreshing = isRefreshing,
+            onRefresh = {
+                currentPage++
+                scope.launch { loadLiveFeed(selectedCategory, currentPage, append = false) }
+            },
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+                .padding(padding)
         ) {
-            // Hero Banner
-            item {
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                ) {
-                    Box(
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                // Hero Banner
+                item(key = "hero") {
+                    Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(Color(0xFF4C1D95), Color(0xFF9D174D))
-                                )
-                            )
-                            .padding(16.dp)
+                            .padding(horizontal = 16.dp),
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                     ) {
-                        Column {
-                            Text(
-                                text = "Explore More, Do More!",
-                                style = MaterialTheme.typography.titleLarge,
-                                color = Color.White
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = "${aiSites.size} Free AI Tools • ${ghRepos.size} GitHub AI Repos • 4K Player & Studio",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = Color(0xFFF3E8FF)
-                            )
-                            Spacer(modifier = Modifier.height(10.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(
-                                    onClick = { onNavigate(NavRoutes.AI_HUB) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFACC15), contentColor = Color.Black)
-                                ) {
-                                    Text("AI Hub", fontWeight = FontWeight.Bold)
-                                }
-                                OutlinedButton(
-                                    onClick = { onNavigate(NavRoutes.GITHUB_HUB) },
-                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
-                                ) {
-                                    Text("GitHub AI")
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(
+                                    Brush.horizontalGradient(
+                                        listOf(Color(0xFF4C1D95), Color(0xFF9D174D))
+                                    )
+                                )
+                                .padding(16.dp)
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Explore More, Do More!",
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = Color.White
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = "${aiSites.size} Free AI Tools • ${ghRepos.size} GitHub AI Repos • Live Feed & Studio",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = Color(0xFFF3E8FF)
+                                )
+                                Spacer(modifier = Modifier.height(10.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Button(
+                                        onClick = { onNavigate(NavRoutes.AI_HUB) },
+                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFACC15), contentColor = Color.Black)
+                                    ) {
+                                        Text(strings.aiHub, fontWeight = FontWeight.Bold)
+                                    }
+                                    OutlinedButton(
+                                        onClick = { onNavigate(NavRoutes.GITHUB_HUB) },
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                                    ) {
+                                        Text("GitHub AI")
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            // Quick Access Modules Grid (No fake buttons — every tile opens a real working module)
-            item {
-                Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                    Text("Quick Access", style = MaterialTheme.typography.titleMedium)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    val quickItems = listOf(
-                        Triple("Browser", Icons.Default.Language, NavRoutes.BROWSER),
-                        Triple("Downloads", Icons.Default.Download, NavRoutes.DOWNLOADS),
-                        Triple("Studio", Icons.Default.Movie, NavRoutes.MEDIA_STUDIO),
-                        Triple("OCR / Trans", Icons.Default.Translate, NavRoutes.TRANSLATE_OCR),
-                        Triple("Files", Icons.Default.Folder, NavRoutes.FILE_MANAGER),
-                        Triple("Vault", Icons.Default.Lock, NavRoutes.VAULT),
-                        Triple("Tools & Net", Icons.Default.Speed, NavRoutes.TOOLS_HUB),
-                        Triple("GitHub AI", Icons.Default.Code, NavRoutes.GITHUB_HUB)
-                    )
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        items(quickItems) { (label, icon, route) ->
-                            QuickTile(label = label, icon = icon) { onNavigate(route) }
+                // Quick Access Modules Strip
+                item(key = "quick_access") {
+                    Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                        Text(strings.quickAccess, style = MaterialTheme.typography.titleMedium)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        val quickItems = listOf(
+                            Triple(strings.browser, Icons.Default.Language, NavRoutes.BROWSER),
+                            Triple(strings.statusSaver, Icons.Default.SaveAlt, NavRoutes.STATUS_SAVER),
+                            Triple(strings.downloads, Icons.Default.Download, NavRoutes.DOWNLOADS),
+                            Triple("Studio", Icons.Default.Movie, NavRoutes.MEDIA_STUDIO),
+                            Triple("OCR / Trans", Icons.Default.Translate, NavRoutes.TRANSLATE_OCR),
+                            Triple("Files", Icons.Default.Folder, NavRoutes.FILE_MANAGER),
+                            Triple("Vault", Icons.Default.Lock, NavRoutes.VAULT),
+                            Triple("Tools & Net", Icons.Default.Speed, NavRoutes.TOOLS_HUB),
+                            Triple("GitHub AI", Icons.Default.Code, NavRoutes.GITHUB_HUB)
+                        )
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            items(quickItems, key = { it.third }) { (label, icon, route) ->
+                                QuickTile(label = label, icon = icon) { onNavigate(route) }
+                            }
                         }
                     }
                 }
-            }
 
-            // Continue Watching
-            if (history.isNotEmpty()) {
-                item {
-                    Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        Text("Continue Watching", style = MaterialTheme.typography.titleMedium)
-                        Spacer(modifier = Modifier.height(8.dp))
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            items(history.take(10)) { item ->
-                                Card(
-                                    modifier = Modifier
-                                        .width(200.dp)
-                                        .clickable {
-                                            onPlayMedia(
-                                                MediaItem(
-                                                    id = item.url,
-                                                    title = item.title,
-                                                    creator = "Resume",
-                                                    category = "Recent",
-                                                    duration = Formatters.formatDuration(item.durationMs),
-                                                    quality = "HD",
-                                                    thumbnailUrl = item.thumbnailUrl,
-                                                    streamUrl = item.url,
-                                                    description = "Resuming from ${Formatters.formatDuration(item.positionMs)}"
+                // Continue Watching
+                if (history.isNotEmpty()) {
+                    item(key = "continue_watching") {
+                        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                            Text(strings.continueWatching, style = MaterialTheme.typography.titleMedium)
+                            Spacer(modifier = Modifier.height(8.dp))
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                items(history.take(10), key = { it.url }) { item ->
+                                    Card(
+                                        modifier = Modifier
+                                            .width(200.dp)
+                                            .clickable {
+                                                onPlayMedia(
+                                                    MediaItem(
+                                                        id = item.url,
+                                                        title = item.title,
+                                                        creator = "Resume",
+                                                        category = "Recent",
+                                                        duration = Formatters.formatDuration(item.durationMs),
+                                                        quality = "HD",
+                                                        thumbnailUrl = item.thumbnailUrl,
+                                                        streamUrl = item.url,
+                                                        description = "Resuming from ${Formatters.formatDuration(item.positionMs)}"
+                                                    )
                                                 )
+                                            }
+                                    ) {
+                                        Column {
+                                            AsyncImage(
+                                                model = ImageRequest.Builder(context)
+                                                    .data(item.thumbnailUrl)
+                                                    .crossfade(true)
+                                                    .build(),
+                                                placeholder = painterResource(R.drawable.rjflix_banner),
+                                                error = painterResource(R.drawable.rjflix_banner),
+                                                contentDescription = item.title,
+                                                contentScale = ContentScale.Crop,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(105.dp)
                                             )
-                                        }
-                                ) {
-                                    Column {
-                                        AsyncImage(
-                                            model = item.thumbnailUrl,
-                                            contentDescription = item.title,
-                                            contentScale = ContentScale.Crop,
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .height(105.dp)
-                                        )
-                                        Column(modifier = Modifier.padding(8.dp)) {
-                                            Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
-                                            Text("At ${Formatters.formatDuration(item.positionMs)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                                            Column(modifier = Modifier.padding(8.dp)) {
+                                                Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
+                                                Text("At ${Formatters.formatDuration(item.positionMs)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                                            }
                                         }
                                     }
                                 }
@@ -219,74 +263,89 @@ fun HomeScreen(
                         }
                     }
                 }
-            }
 
-            // Category Shortcuts
-            item {
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(CatalogRepository.categories) { cat ->
-                        FilterChip(
-                            selected = selectedCategory == cat,
-                            onClick = {
-                                selectedCategory = cat
-                                visibleCount = 6
-                            },
-                            label = { Text(cat) }
+                // Category Shortcuts
+                item(key = "categories") {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(CatalogRepository.categories, key = { it }) { cat ->
+                            FilterChip(
+                                selected = selectedCategory == cat,
+                                onClick = { selectedCategory = cat },
+                                label = { Text(cat) }
+                            )
+                        }
+                    }
+                }
+
+                if (feedNotice != null) {
+                    item(key = "notice") {
+                        Text(
+                            text = feedNotice!!,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.padding(horizontal = 16.dp)
                         )
                     }
                 }
-            }
 
-            // Trending / For You Video Cards (Thumbnail-focused)
-            if (settings.showTrendingSection) {
-                items(filteredFeed, key = { it.id }) { media ->
-                    MediaThumbnailCard(
-                        item = media,
-                        onPlay = { onPlayMedia(media) },
-                        onDownload = { app.downloadEngine.enqueue(media.streamUrl, "${media.title}.mp4") },
-                        onShare = { Formatters.shareText(context, media.title, "${media.title}\n${media.streamUrl}") }
-                    )
-                }
+                // Video Cards
+                if (settings.showTrendingSection) {
+                    items(liveFeed, key = { it.id }, contentType = { "video_card" }) { media ->
+                        MediaThumbnailCard(
+                            item = media,
+                            onPlay = { onPlayMedia(media) },
+                            onDownload = {
+                                if (media.streamUrl.startsWith("dm:")) {
+                                    onOpenUrlInBrowser("https://www.dailymotion.com/video/${media.streamUrl.removePrefix("dm:")}")
+                                } else {
+                                    app.downloadEngine.enqueue(media.streamUrl, "${media.title}.mp4")
+                                }
+                            },
+                            onShare = { Formatters.shareText(context, media.title, media.title) }
+                        )
+                    }
 
-                if (visibleCount < CatalogRepository.mediaFeed.size && selectedCategory == "All") {
-                    item {
+                    item(key = "load_more") {
                         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            OutlinedButton(onClick = { visibleCount += 6 }) {
-                                Text("Load More Videos")
+                            OutlinedButton(onClick = {
+                                currentPage++
+                                scope.launch { loadLiveFeed(selectedCategory, currentPage, append = true) }
+                            }) {
+                                Text(strings.loadMore)
                             }
                         }
                     }
                 }
-            }
 
-            // AI Quick Preview Strip
-            if (settings.showAiSection && aiSites.isNotEmpty()) {
-                item {
-                    Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text("Popular AI Tools", style = MaterialTheme.typography.titleMedium)
-                            TextButton(onClick = { onNavigate(NavRoutes.AI_HUB) }) {
-                                Text("See All (${aiSites.size})")
+                // AI Quick Preview Strip
+                if (settings.showAiSection && aiSites.isNotEmpty()) {
+                    item(key = "ai_strip") {
+                        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("Popular AI Tools", style = MaterialTheme.typography.titleMedium)
+                                TextButton(onClick = { onNavigate(NavRoutes.AI_HUB) }) {
+                                    Text("See All (${aiSites.size})")
+                                }
                             }
-                        }
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            items(aiSites.take(10)) { site ->
-                                Card(
-                                    modifier = Modifier
-                                        .width(160.dp)
-                                        .clickable { onOpenUrlInBrowser(site.url) }
-                                ) {
-                                    Column(modifier = Modifier.padding(12.dp)) {
-                                        Text(site.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
-                                        Spacer(modifier = Modifier.height(4.dp))
-                                        Text(site.category, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                items(aiSites.take(10), key = { it.url }) { site ->
+                                    Card(
+                                        modifier = Modifier
+                                            .width(160.dp)
+                                            .clickable { onOpenUrlInBrowser(site.url) }
+                                    ) {
+                                        Column(modifier = Modifier.padding(12.dp)) {
+                                            Text(site.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
+                                            Spacer(modifier = Modifier.height(4.dp))
+                                            Text(site.category, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                        }
                                     }
                                 }
                             }
@@ -338,7 +397,7 @@ fun HomeScreen(
 private fun QuickTile(label: String, icon: ImageVector, onClick: () -> Unit) {
     Card(
         modifier = Modifier
-            .width(88.dp)
+            .width(92.dp)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(14.dp)
     ) {
@@ -360,6 +419,7 @@ fun MediaThumbnailCard(
     onDownload: () -> Unit,
     onShare: () -> Unit
 ) {
+    val context = LocalContext.current
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -370,7 +430,12 @@ fun MediaThumbnailCard(
         Column {
             Box(modifier = Modifier.fillMaxWidth().height(195.dp)) {
                 AsyncImage(
-                    model = item.thumbnailUrl,
+                    model = ImageRequest.Builder(context)
+                        .data(item.thumbnailUrl)
+                        .crossfade(true)
+                        .build(),
+                    placeholder = painterResource(R.drawable.rjflix_banner),
+                    error = painterResource(R.drawable.rjflix_banner),
                     contentDescription = item.title,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()

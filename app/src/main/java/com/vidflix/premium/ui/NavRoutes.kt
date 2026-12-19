@@ -12,6 +12,7 @@ object NavRoutes {
     const val MEDIA_STUDIO = "media_studio"
     const val TRANSLATE_OCR = "translate_ocr"
     const val FILE_MANAGER = "file_manager"
+    const val STATUS_SAVER = "status_saver"
     const val VAULT = "vault"
     const val TOOLS_HUB = "tools_hub"
     const val SETTINGS = "settings"
